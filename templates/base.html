@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MentorMatch{% endblock %}</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: #f8fafc; color: #1e293b; min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        nav { background: white; border-bottom: 1px solid #e2e8f0; padding: 16px 0; }
+        nav .container { display: flex; justify-content: space-between; align-items: center; }
+        nav a { text-decoration: none; color: #475569; font-weight: 500; margin-left: 16px; }
+        nav a:hover { color: #2563eb; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: #2563eb; }
+        .flash { background: #dbeafe; color: #1e40af; padding: 12px 20px; margin: 12px 0; border-radius: 8px; }
+        .btn { display: inline-block; padding: 8px 16px; background: #2563eb; color: white; border-radius: 8px; text-decoration: none; font-weight: 500; border: none; cursor: pointer; }
+        .btn:hover { background: #1d4ed8; }
+        .btn-outline { background: transparent; border: 2px solid #2563eb; color: #2563eb; }
+        .btn-outline:hover { background: #2563eb; color: white; }
+        .card { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 16px; }
+        .mt-4 { margin-top: 16px; }
+        .mb-4 { margin-bottom: 16px; }
+        .flex { display: flex; }
+        .grid { display: grid; gap: 20px; }
+        .grid-3 { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+        .badge { background: #e2e8f0; padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; color: #475569; }
+        input, textarea, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; }
+        label { font-weight: 600; margin-bottom: 6px; display: block; }
+        .text-sm { font-size: 0.875rem; }
+        .text-muted { color: #64748b; }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="/" class="logo">MentorMatch</a>
+            <div>
+                {% if session.username %}
+                    <span>{{ session.username }}</span>
+                    <a href="/dashboard">Dashboard</a>
+                    <a href="/post">Post Listing</a>
+                    <a href="/logout">Logout</a>
+                {% else %}
+                    <a href="/login">Login</a>
+                    <a href="/register">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+    <div class="container">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
