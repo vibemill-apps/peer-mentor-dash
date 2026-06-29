@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}My Dashboard{% endblock %}
+{% block content %}
+<h1 class="mt-4 mb-4">My Bookings</h1>
+{% for booking in bookings %}
+<div class="card">
+    <h3>{{ booking.listing.title }}</h3>
+    <p><strong>Mentor:</strong> {{ booking.listing.mentor.username }}</p>
+    <p><strong>Date:</strong> {{ booking.session_date }} at {{ booking.session_time }}</p>
+    <p><strong>Status:</strong> {{ booking.status }}</p>
+    {% if booking.status == 'pending' or booking.status == 'confirmed' %}
+    <form method="POST" action="/review/{{ booking.id }}" style="margin-top: 12px;">
+        <label>Rating (1-5)</label>
+        <input type="number" name="rating" min="1" max="5" required style="width: 80px;">
+        <label>Review</label>
+        <textarea name="review" rows="2" placeholder="How was the session?"></textarea>
+        <button type="submit" class="btn" style="margin-top: 8px;">Submit Review</button>
+    </form>
+    {% endif %}
+    {% if booking.rating > 0 %}
+    <p>Your review: {{ '⭐' * booking.rating }} - {{ booking.review }}</p>
+    {% endif %}
+</div>
+{% else %}
+<p>You haven't booked any sessions yet. <a href="/">Browse mentors</a></p>
+{% endfor %}
+{% endblock %}
