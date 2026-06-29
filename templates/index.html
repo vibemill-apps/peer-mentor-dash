@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Browse Mentors{% endblock %}
+{% block content %}
+<div class="mt-4 mb-4">
+    <h1 style="font-size: 2rem; font-weight: 700;">Find a Peer Mentor</h1>
+    <p class="text-muted">Browse verified student mentors by specialty</p>
+</div>
+<div class="mb-4">
+    <form method="GET" action="/" style="display: flex; gap: 12px;">
+        <select name="specialty" onchange="this.form.submit()" style="width: auto;">
+            <option value="all" {% if current_filter == 'all' %}selected{% endif %}>All Specialties</option>
+            {% for s in specialties %}
+                <option value="{{ s }}" {% if current_filter == s %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+        </select>
+    </form>
+</div>
+<div class="grid grid-3">
+    {% for listing in listings %}
+    <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+            <h3 style="margin-bottom: 8px;">{{ listing.title }}</h3>
+            <span class="badge">{{ listing.specialty }}</span>
+            <p class="text-sm text-muted mt-4">{{ listing.description[:100] }}{% if listing.description|length > 100 %}...{% endif %}</p>
+            <div style="margin-top: 12px;">
+                <span class="text-sm">🕒 {{ listing.availability }}</span><br>
+                <span class="text-sm">🪙 {{ listing.price_tokens }} tokens</span><br>
+                <span class="text-sm">Mentor: {{ listing.mentor.username }}</span>
+            </div>
+        </div>
+        <a href="/listings/{{ listing.id }}" class="btn mt-4" style="width: fit-content;">View Details</a>
+    </div>
+    {% else %}
+    <p>No listings available. Check back later!</p>
+    {% endfor %}
+</div>
+{% endblock %}
