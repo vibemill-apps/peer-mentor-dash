@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}{{ listing.title }}{% endblock %}
+{% block content %}
+<div class="card" style="max-width: 700px; margin: 20px auto;">
+    <h1 style="font-size: 1.8rem;">{{ listing.title }}</h1>
+    <span class="badge">{{ listing.specialty }}</span>
+    <p class="mt-4">{{ listing.description }}</p>
+    <div class="mt-4">
+        <p><strong>Mentor:</strong> {{ listing.mentor.username }}</p>
+        <p><strong>Availability:</strong> {{ listing.availability }}</p>
+        <p><strong>Price:</strong> {{ listing.price_tokens }} tokens</p>
+        <p><strong>Status:</strong> {% if listing.is_available %}Available{% else %}Booked{% endif %}</p>
+    </div>
+    {% if listing.is_available and session.username and lisiting.mentor.username != session.username %}
+    <div class="card mt-4" style="background: #f1f5f9;">
+        <h3>Book a Session</h3>
+        <form method="POST" action="/book/{{ listing.id }}">
+            <div class="mb-4">
+                <label>Date</label>
+                <input type="date" name="session_date" required>
+            </div>
+            <div class="mb-4">
+                <label>Time</label>
+                <input type="time" name="session_time" required>
+            </div>
+            <div class="mb-4">
+                <label>Notes (optional)</label>
+                <textarea name="notes" rows="3"></textarea>
+            </div>
+            <button type="submit" class="btn">Book Session</button>
+        </form>
+    </div>
+    {% elif not session.username %}
+    <p class="mt-4"><a href="/login">Log in</a> to book a session.</p>
+    {% endif %}
+    <h3 class="mt-4">Reviews</h3>
+    {% for booking in bookings %}
+    <div style="border-top: 1px solid #e2e8f0; padding: 12px 0;">
+        <p><strong>{{ booking.student.username }}</strong> — {{ '⭐' * booking.rating }}</p>
+        <p>{{ booking.review }}</p>
+    </div>
+    {% else %}
+    <p class="text-muted">No reviews yet.</p>
+    {% endfor %}
+    <a href="/" class="btn btn-outline mt-4" style="display: inline-block;">← Back</a>
+</div>
+{% endblock %}
